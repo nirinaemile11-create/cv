@@ -10,7 +10,6 @@ document.querySelectorAll('img').forEach((img) => {
 const animer = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (animer) {
-  // 1. Apparition des sections l'une après l'autre
   document.querySelectorAll('.cv section').forEach((section, i) => {
     section.animate(
       [
@@ -21,7 +20,6 @@ if (animer) {
     );
   });
 
-  // 2. Effet machine à écrire sur le métier
   const metier = document.querySelector('.metier');
   const texte = metier.textContent;
   let n = 0;
@@ -32,8 +30,7 @@ if (animer) {
     metier.textContent = texte.slice(0, n);
     if (n >= texte.length) clearInterval(frappe);
   }, 120);
-
-  // Texte complet dans le PDF
+  
   window.addEventListener('beforeprint', () => {
     clearInterval(frappe);
     metier.textContent = texte;
