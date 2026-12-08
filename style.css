@@ -43,6 +43,7 @@ h2 {
   height: 313px;
   margin-top: 27px;
   object-fit: cover;
+  border-radius: 50%;
 }
 
 .bandeau {
